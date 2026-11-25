@@ -1,0 +1,807 @@
+{
+  "version": 1,
+  "tabs": [
+    {
+      "id": "main",
+      "name": "main",
+      "type": "main"
+    }
+  ],
+  "selectedTabId": "main",
+  "docsByTab": {
+    "main": {
+      "nodes": {
+        "n1": {
+          "id": "n1",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n10",
+          "text": "pos",
+          "type": "Parallelogram",
+          "ioKind": "Input",
+          "prompt": "Elige casilla (1-5):"
+        },
+        "n2": {
+          "id": "n2",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "\"Opción inválida: casilla ya atacada.\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n3": {
+          "id": "n3",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "valido:=1",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n4": {
+          "id": "n4",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "floor(atacadas_j1 / 10^(pos-1)) mod 10 = 1",
+          "type": "Diamond",
+          "kind": "Selection",
+          "yesId": "n2",
+          "noId": "n3"
+        },
+        "n5": {
+          "id": "n5",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "\"Opción inválida: casilla ya atacada.\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n6": {
+          "id": "n6",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "valido:=1",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n7": {
+          "id": "n7",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "floor(atacadas_j2 / 10^(pos-1)) mod 10 = 1",
+          "type": "Diamond",
+          "kind": "Selection",
+          "yesId": "n5",
+          "noId": "n6"
+        },
+        "n8": {
+          "id": "n8",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "turno = 1",
+          "type": "Diamond",
+          "kind": "Selection",
+          "yesId": "n4",
+          "noId": "n7"
+        },
+        "n9": {
+          "id": "n9",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "\"Error: Número fuera de rango. Elige entre 1 y 5.\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n10": {
+          "id": "n10",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "pos >= 1 and pos <= 5",
+          "type": "Diamond",
+          "kind": "Selection",
+          "yesId": "n8",
+          "noId": "n9"
+        },
+        "n11": {
+          "id": "n11",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n24",
+          "text": "valido = 1",
+          "type": "Diamond",
+          "kind": "Loop",
+          "beforeId": "n1",
+          "afterId": null,
+          "comment": "Validación de la jugada como en DF2 (RF-03, RF-04)"
+        },
+        "n12": {
+          "id": "n12",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n16",
+          "text": "atacadas_j1:=atacadas_j1 + 10^(pos-1)",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n13": {
+          "id": "n13",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n14",
+          "text": "\"¡TOCADO!\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n14": {
+          "id": "n14",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "barcos_j2:=barcos_j2 - 1",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n15": {
+          "id": "n15",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "\"AGUA...\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n16": {
+          "id": "n16",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n17",
+          "text": "pos = 2 or pos = 5",
+          "type": "Diamond",
+          "kind": "Selection",
+          "yesId": "n13",
+          "noId": "n15",
+          "comment": "Barcos del J2 en casillas 2 y 5 (~B~~B)"
+        },
+        "n17": {
+          "id": "n17",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "turno:=2",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n18": {
+          "id": "n18",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n22",
+          "text": "atacadas_j2:=atacadas_j2 + 10^(pos-1)",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n19": {
+          "id": "n19",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n20",
+          "text": "\"¡TOCADO!\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n20": {
+          "id": "n20",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "barcos_j1:=barcos_j1 - 1",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n21": {
+          "id": "n21",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "\"AGUA...\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n22": {
+          "id": "n22",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n23",
+          "text": "pos = 1 or pos = 4",
+          "type": "Diamond",
+          "kind": "Selection",
+          "yesId": "n19",
+          "noId": "n21",
+          "comment": "Barcos del J1 en casillas 1 y 4 (B~~B~)"
+        },
+        "n23": {
+          "id": "n23",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "turno:=1",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n24": {
+          "id": "n24",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "turno = 1",
+          "type": "Diamond",
+          "kind": "Selection",
+          "yesId": "n12",
+          "noId": "n18",
+          "comment": "Procesar disparo y alternar turno (RF-04, RF-05, RF-06)"
+        },
+        "n25": {
+          "id": "n25",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n26",
+          "text": "\"--- Turno del Jugador \" + turno + \" ---\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n26": {
+          "id": "n26",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n11",
+          "text": "valido:=0",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n27": {
+          "id": "n27",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n37",
+          "text": "barcos_j1 = 0 or barcos_j2 = 0",
+          "type": "Diamond",
+          "kind": "Loop",
+          "beforeId": "n25",
+          "afterId": null,
+          "comment": "Bucle de turnos hasta que un jugador se quede sin barcos (RF-06)"
+        },
+        "n28": {
+          "id": "n28",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n29",
+          "text": "tablero_j1:=\"B~~B~\"",
+          "type": "Rectangle",
+          "kind": "Assignment",
+          "comment": "Inicializar juego (RF-02)"
+        },
+        "n29": {
+          "id": "n29",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n30",
+          "text": "tablero_j2:=\"~B~~B\"",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n30": {
+          "id": "n30",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n31",
+          "text": "barcos_j1:=2",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n31": {
+          "id": "n31",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n32",
+          "text": "barcos_j2:=2",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n32": {
+          "id": "n32",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n33",
+          "text": "atacadas_j1:=0",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n33": {
+          "id": "n33",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n34",
+          "text": "atacadas_j2:=0",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n34": {
+          "id": "n34",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n27",
+          "text": "turno:=1",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n35": {
+          "id": "n35",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "\"¡Ganador: Jugador 1!\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n36": {
+          "id": "n36",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "\"¡Ganador: Jugador 2!\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n37": {
+          "id": "n37",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "barcos_j2 = 0",
+          "type": "Diamond",
+          "kind": "Selection",
+          "yesId": "n35",
+          "noId": "n36",
+          "comment": "Fin de la partida como en DF3 (RF-07)"
+        },
+        "n38": {
+          "id": "n38",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n45",
+          "text": "opcion_menu:=0",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n39": {
+          "id": "n39",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n40",
+          "text": "\"=== BATALLA NAVAL ===  1. Jugar   2. Salir\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n40": {
+          "id": "n40",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n44",
+          "text": "opcion_menu",
+          "type": "Parallelogram",
+          "ioKind": "Input",
+          "prompt": "Elige una opción:"
+        },
+        "n41": {
+          "id": "n41",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "\"Saliendo del juego...\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n42": {
+          "id": "n42",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "\"Opción inválida. Elige 1 o 2.\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n43": {
+          "id": "n43",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "opcion_menu = 2",
+          "type": "Diamond",
+          "kind": "Selection",
+          "yesId": "n41",
+          "noId": "n42"
+        },
+        "n44": {
+          "id": "n44",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "opcion_menu = 1",
+          "type": "Diamond",
+          "kind": "Selection",
+          "yesId": "n28",
+          "noId": "n43",
+          "comment": "RF-01: validar opción del menú"
+        },
+        "n45": {
+          "id": "n45",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n47",
+          "text": "opcion_menu = 2",
+          "type": "Diamond",
+          "kind": "Loop",
+          "beforeId": "n39",
+          "afterId": null,
+          "comment": "Menú principal: se repite hasta elegir Salir (RF-01)"
+        },
+        "n46": {
+          "id": "n46",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n38",
+          "text": "start",
+          "type": "Oval",
+          "comment": "DF1 – Partida completa (RF-01 a RF-07)"
+        },
+        "n47": {
+          "id": "n47",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "end",
+          "type": "Oval"
+        }
+      },
+      "startId": "n46",
+      "endId": "n47"
+    }
+  }
+}

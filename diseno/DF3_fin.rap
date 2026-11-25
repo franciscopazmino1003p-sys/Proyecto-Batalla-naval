@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "tabs": [
+    {
+      "id": "main",
+      "name": "main",
+      "type": "main"
+    }
+  ],
+  "selectedTabId": "main",
+  "docsByTab": {
+    "main": {
+      "nodes": {
+        "n1": {
+          "id": "n1",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n2",
+          "text": "barcos_j1:=1",
+          "type": "Rectangle",
+          "kind": "Assignment",
+          "comment": "Estado de ejemplo: cambiar para probar cada caso"
+        },
+        "n2": {
+          "id": "n2",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n9",
+          "text": "barcos_j2:=0",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n3": {
+          "id": "n3",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "\"¡Empate!\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n4": {
+          "id": "n4",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "\"¡Ganador: Jugador 1!\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n5": {
+          "id": "n5",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "\"¡Ganador: Jugador 2!\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n6": {
+          "id": "n6",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "\"La partida continúa.\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n7": {
+          "id": "n7",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "barcos_j1 = 0",
+          "type": "Diamond",
+          "kind": "Selection",
+          "yesId": "n5",
+          "noId": "n6"
+        },
+        "n8": {
+          "id": "n8",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "barcos_j2 = 0",
+          "type": "Diamond",
+          "kind": "Selection",
+          "yesId": "n4",
+          "noId": "n7"
+        },
+        "n9": {
+          "id": "n9",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n11",
+          "text": "barcos_j1 = 0 and barcos_j2 = 0",
+          "type": "Diamond",
+          "kind": "Selection",
+          "yesId": "n3",
+          "noId": "n8",
+          "comment": "RF-07: decidir victoria, empate o continuar"
+        },
+        "n10": {
+          "id": "n10",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n1",
+          "text": "start",
+          "type": "Oval",
+          "comment": "DF3 – Fin de la partida (RF-06, RF-07)"
+        },
+        "n11": {
+          "id": "n11",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "end",
+          "type": "Oval"
+        }
+      },
+      "startId": "n10",
+      "endId": "n11"
+    }
+  }
+}

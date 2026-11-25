@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "tabs": [
+    {
+      "id": "main",
+      "name": "main",
+      "type": "main"
+    }
+  ],
+  "selectedTabId": "main",
+  "docsByTab": {
+    "main": {
+      "nodes": {
+        "n1": {
+          "id": "n1",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n2",
+          "text": "turno:=1",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n2": {
+          "id": "n2",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n3",
+          "text": "atacadas_j1:=0",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n3": {
+          "id": "n3",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n10",
+          "text": "valido:=0",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n4": {
+          "id": "n4",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n9",
+          "text": "pos",
+          "type": "Parallelogram",
+          "ioKind": "Input",
+          "prompt": "Jugador 1, elige casilla (1-5):"
+        },
+        "n5": {
+          "id": "n5",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "\"Opción inválida: casilla ya atacada.\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n6": {
+          "id": "n6",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "valido:=1",
+          "type": "Rectangle",
+          "kind": "Assignment"
+        },
+        "n7": {
+          "id": "n7",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "floor(atacadas_j1 / 10^(pos-1)) mod 10 = 1",
+          "type": "Diamond",
+          "kind": "Selection",
+          "yesId": "n5",
+          "noId": "n6",
+          "comment": "RF-04: casilla repetida"
+        },
+        "n8": {
+          "id": "n8",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "\"Error: Número fuera de rango. Elige entre 1 y 5.\"",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n9": {
+          "id": "n9",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "pos >= 1 and pos <= 5",
+          "type": "Diamond",
+          "kind": "Selection",
+          "yesId": "n7",
+          "noId": "n8",
+          "comment": "RF-03: rango 1 a 5"
+        },
+        "n10": {
+          "id": "n10",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n11",
+          "text": "valido = 1",
+          "type": "Diamond",
+          "kind": "Loop",
+          "beforeId": "n4",
+          "afterId": null,
+          "comment": "Repite mientras la jugada sea inválida (RF-03, RF-04)"
+        },
+        "n11": {
+          "id": "n11",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n13",
+          "text": "\"Disparo válido en la casilla: \" + pos",
+          "type": "Parallelogram",
+          "ioKind": "Output"
+        },
+        "n12": {
+          "id": "n12",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": "n1",
+          "text": "start",
+          "type": "Oval",
+          "comment": "DF2 – Validación de la jugada (RF-03, RF-04)"
+        },
+        "n13": {
+          "id": "n13",
+          "H": 60,
+          "W": 90,
+          "X": 0,
+          "Y": 0,
+          "FP": {
+            "left": 0,
+            "right": 0,
+            "height": 0
+          },
+          "successorId": null,
+          "text": "end",
+          "type": "Oval"
+        }
+      },
+      "startId": "n12",
+      "endId": "n13"
+    }
+  }
+}
